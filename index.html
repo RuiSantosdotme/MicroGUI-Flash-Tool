@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroGUI · Flash Tool</title>
+<meta name="description" content="Install MicroGUI on the ESP32 Cheap Yellow Display or the Freenove ESP32-S3 2.8&quot; display, or the ESP32 Node on an ESP32 board, from the browser: choose the board, connect over USB, pick the .bin file, flash it and watch the board start.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/flasher.css">
+<script>
+  try { var t = localStorage.getItem('cyd.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app">
+<header id="top">
+  <button type="button" class="btn ghost icon navbtn" id="menu-btn" title="Collapse the menu" aria-label="Collapse the menu" aria-controls="nav" aria-expanded="true"></button>
+  <a class="brand" href="./"><span class="logo"></span><span class="wordmark"><span class="wm-micro">Micro</span><span class="wm-gui">GUI</span></span><span class="ver">Flash Tool</span></a>
+  <span class="spacer"></span>
+  <span class="pill" id="support-pill"><span class="dot"></span><span class="t">Checking the browser…</span></span>
+  <button type="button" class="btn ghost icon" id="theme-btn" title="Light / dark theme" aria-label="Switch between light and dark theme"></button>
+  <a class="toplink" href="https://microgui.com/download" target="_blank" rel="noopener">Get updated</a>
+  <a class="toplink" href="https://microgui.com" target="_blank" rel="noopener">MicroGUI.com</a>
+</header>
+
+<nav id="nav" aria-label="Steps"></nav>
+<div class="nav-backdrop" id="nav-backdrop"></div>
+
+<main id="main">
+<div class="page">
+  <section class="intro">
+    <h1>Flash MicroGUI Firmware</h1>
+    <p class="lead">Flash MicroGUI to your Cheap Yellow Display or Freenove ESP32-S3 display, or the ESP32 Node to an ESP32 board, from this page. There is
+      nothing to install and the .bin file never leaves this computer: it goes from your Downloads folder straight to the board over USB.</p>
+    <div class="needs" id="needs"></div>
+    <div class="notice err hidden" id="no-serial" role="alert">
+      <b>This browser can't open USB serial ports.</b>
+      Open this page in <b>Chrome</b> or <b>Edge</b> on a computer (Windows, macOS, Linux or ChromeOS). Firefox, Safari,
+      phones and tablets can't flash a board. You can still check a .bin file in step 3.
+    </div>
+  </section>
+
+  <ol class="steps">
+    <li class="step" id="step1">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <div class="step-title"><h2>Choose your board</h2><p class="step-sub" id="s1-sub"></p></div>
+        <div class="step-side" id="s1-side"></div>
+      </div>
+      <div class="step-body" id="s1-body"></div>
+    </li>
+
+    <li class="step" id="step2">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <div class="step-title"><h2>Connect it over USB</h2><p class="step-sub" id="s2-sub"></p></div>
+        <div class="step-side" id="s2-side"></div>
+      </div>
+      <div class="step-body" id="s2-body"></div>
+    </li>
+
+    <li class="step" id="step3">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <div class="step-title"><h2>Choose the firmware file</h2><p class="step-sub" id="s3-sub"></p></div>
+        <div class="step-side" id="s3-side"></div>
+      </div>
+      <div class="step-body" id="s3-body"></div>
+    </li>
+
+    <li class="step" id="step4">
+      <div class="step-head">
+        <span class="step-num">4</span>
+        <div class="step-title"><h2>Flash</h2><p class="step-sub" id="s4-sub"></p></div>
+        <div class="step-side" id="s4-side"></div>
+      </div>
+      <div class="step-body" id="s4-body"></div>
+    </li>
+
+    <li class="step" id="step5">
+      <div class="step-head">
+        <span class="step-num">5</span>
+        <div class="step-title"><h2>Serial monitor and next steps</h2><p class="step-sub" id="s5-sub"></p></div>
+        <div class="step-side" id="s5-side"></div>
+      </div>
+      <div class="step-body wide" id="s5-body"></div>
+    </li>
+  </ol>
+</div>
+
+<footer class="foot">
+  <a href="https://microgui.com" target="_blank" rel="noopener">MicroGUI</a> · by Rui Santos
+  <a href="https://randomnerdtutorials.com" target="_blank" rel="noopener">RandomNerdTutorials.com</a>
+  · runs in your browser with <a href="https://github.com/espressif/esptool-js" target="_blank" rel="noopener">esptool-js</a> (Apache-2.0)
+</footer>
+</main>
+</div>
+
+<input type="file" id="file-input" accept=".bin" multiple hidden>
+<input type="file" id="dir-input" webkitdirectory hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
