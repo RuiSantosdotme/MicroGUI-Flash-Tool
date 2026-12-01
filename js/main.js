@@ -185,10 +185,11 @@ function buildNav() {
     el.append(a);
   }
   const ext = { target: '_blank', rel: 'noopener' };
-  const link = (cls, href, ic, label, sub) => h('a', Object.assign({ class: 'nav-item ' + cls, href, title: label + (sub ? ' ' + sub : '') + ' (opens in a new tab)', onclick: () => setDrawer(false) }, ext),
-    h('span', { class: 'nav-ico' }, icon(ic)), h('span', { class: 'lbl' }, h('b', null, label), sub ? h('small', null, sub) : null));
-  el.append(h('span', { class: 'spacer' }), link('nav-link', 'https://microgui.com/download', 'download', 'Get updated'),
-    link('nav-site', 'https://microgui.com', 'external', 'MicroGUI', 'by RandomNerdTutorials'));
+  const link = (cls, href, title, ...kids) => h('a', Object.assign({ class: cls, href, title: title + ' (opens in a new tab)', onclick: () => setDrawer(false) }, ext), ...kids);
+  const label = (ic, text) => [h('span', { class: 'nav-ico' }, icon(ic)), h('span', { class: 'lbl' }, h('b', null, text))];
+  el.append(h('span', { class: 'spacer' }), link('nav-item nav-link', 'https://microgui.com/download', 'Get updated', ...label('download', 'Get updated')),
+    h('div', { class: 'nav-item nav-site' }, link('nav-main', 'https://microgui.com', 'MicroGUI', ...label('external', 'MicroGUI')),
+      link('nav-by lbl', 'https://randomnerdtutorials.com', 'RandomNerdTutorials.com', 'by RandomNerdTutorials')));
   fill($('menu-btn'), icon('menu'));
   $('menu-btn').addEventListener('click', () => {
     if (isPhone()) setDrawer(!$('app').classList.contains('nav-open'));
@@ -707,7 +708,11 @@ function renderS3() {
     if (inf.kind === 'full' || inf.kind === 'app') {
       fact('Firmware:', fwLabel(inf) || (inf.desc && inf.desc.project && inf.desc.project !== 'arduino-lib-builder' ? inf.desc.project : 'not ' + prod));
     }
-    if (inf.desc) fact('Built:', [inf.desc.date, inf.desc.idf ? 'ESP-IDF ' + inf.desc.idf.replace(/-.*/, '') : ''].filter(Boolean).join(' · '));
+    if (inf.desc) {
+      const idf = inf.desc.idf ? 'ESP-IDF ' + inf.desc.idf.replace(/-.*/, '') : '';
+      if (inf.desc.project !== 'arduino-lib-builder') fact('Built:', [inf.desc.date, idf].filter(Boolean).join(' · '));
+      else if (idf) fact('Built with:', idf);
+    }
     const target = node ? (S.chip ? 'the ' + S.chip.name : 'an ' + (inf.chip || 'ESP32') + ' board') : 'the ' + b.model;
     const okLine = { level: 'ok', text: inf.kind === 'app'
       ? prod + ' app for ' + target + ': an update that keeps ' + (node ? 'the node\'s WiFi, pairing and settings.' : 'your screens, WiFi and settings.')
@@ -757,7 +762,7 @@ function effectText(f, addr) {
         + (node ? 'The node starts like new, with its setup network ' + b.setupAp + '.' : 'The board starts like new: the example project and the WiFi setup.');
     }
     if (node) return 'Writes the bootloader, partition table and firmware (' + range + '). The node\'s settings (WiFi, pairing, sensor) are cleared: it starts its setup again.';
-    return 'Writes the bootloader, partition table and firmware (' + range + '). The saved WiFi is cleared; '
+    return 'Writes the bootloader, partition table and firmware (' + range + '). The WiFi, the login, the MQTT password' + (b.native ? ' and the paired boards' : ', the paired boards and the touch calibration') + ' are cleared; '
       + (b.storageOffset && end > b.storageOffset ? 'so is your project.' : 'your screens stay on the board.');
   }
   if (f.info.kind === 'app') {
